@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sui Dhaga Boutique, Shop No. RzA-19, Gali No. 10, Raj Nagar Part-2, Palam, New Delhi 110077. Tailored suits, blouses, sarees and lehengas. Call +91 87009 09717.">
+<title>Sui Dhaga Boutique | Raj Nagar Part 2, Palam, Delhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo: #202a44;
+    --indigo-deep: #161d33;
+    --maroon: #8c1d40;
+    --marigold: #e2a13d;
+    --thread-gold: #c9a227;
+    --cream: #f7f1e3;
+    --cream-dark: #ece0c8;
+    --ink: #241e17;
+    --ink-soft: #4a4139;
+    --white: #fffdf8;
+    --shadow: 0 18px 40px -20px rgba(36,30,23,0.35);
+  }
+
+  :root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  html{ scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px); }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Mukta', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display{
+    font-family: 'Marcellus', serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--indigo-deep);
+  }
+
+  .eyebrow{
+    font-family: 'Mukta', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    font-weight: 600;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 6vw;
+  }
+
+  /* ---------- signature: the stitching thread ---------- */
+  #thread-rail{
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 44px;
+    z-index: 40;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #thread-rail svg{ height: 100%; width: 100%; overflow: visible; }
+  #thread-path{
+    fill: none;
+    stroke: var(--thread-gold);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 9 10;
+  }
+  #thread-needle{ transform-origin: center; transition: transform 0.05s linear; }
+  #thread-needle .eye{ fill: var(--cream); }
+  #thread-needle .body{ fill: var(--maroon); }
+
+  @media (max-width: 760px){
+    #thread-rail{ width: 22px; }
+    #thread-path{ stroke-width: 2; }
+  }
+
+  /* ---------- stitch divider ---------- */
+  .stitch-row{
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--thread-gold) 0 10px, transparent 10px 18px);
+    width: 100%;
+  }
+  .stitch-row.dense{
+    background: repeating-linear-gradient(90deg, var(--maroon) 0 6px, transparent 6px 12px);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(247,241,227,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(36,30,23,0.08);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 20px 6vw 20px calc(6vw + 30px);
+  }
+  .wordmark{
+    font-family: 'Marcellus SC', serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    color: var(--indigo-deep);
+  }
+  .wordmark span{ color: var(--maroon); }
+  .nav-links{
+    display:flex;
+    gap: 2.4rem;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+  }
+  .nav-links a{
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:100%; height:2px;
+    background: repeating-linear-gradient(90deg, var(--marigold) 0 5px, transparent 5px 9px);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .nav-links a:hover::after{ transform: scaleX(1); }
+  .nav-cta{
+    border: 1px solid var(--indigo-deep);
+    padding: 9px 20px;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .nav-cta:hover{ background: var(--indigo-deep); color: var(--cream); }
+
+  @media (max-width: 760px){
+    .nav-links{ display:none; }
+    .nav{ padding-left: calc(6vw + 20px); }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 9vw 0 6vw calc(6vw + 30px);
+    padding-right: 6vw;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4vw;
+    align-items: center;
+    position: relative;
+  }
+  .hero h1{
+    font-size: clamp(2.8rem, 5.4vw, 4.6rem);
+    line-height: 1.05;
+    max-width: 11ch;
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--maroon);
+  }
+  .hero p.lede{
+    margin-top: 1.6rem;
+    max-width: 46ch;
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+  }
+  .hero-ctas{
+    margin-top: 2.4rem;
+    display:flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn{
+    display:inline-block;
+    padding: 14px 30px;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-primary{
+    background: var(--maroon);
+    color: var(--white);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn-ghost{
+    border: 1px solid var(--ink);
+  }
+  .btn-ghost:hover{ background: var(--ink); color: var(--cream); }
+
+  .hero-motif{
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--indigo);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero-motif svg{ width:100%; height:100%; }
+
+  @media (max-width: 900px){
+    .hero{ grid-template-columns: 1fr; padding-top: 12vw; }
+    .hero-motif{ max-width: 340px; margin: 0 auto; }
+  }
+
+  /* ---------- section shells ---------- */
+  section{ padding: 7vw 0 7vw calc(6vw + 30px); padding-right: 6vw; position: relative; }
+  @media (max-width: 760px){ section{ padding-left: calc(6vw + 20px); } }
+
+  .section-head{ max-width: 60ch; margin-bottom: 3rem; }
+  .section-head h2{ font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-top: 0.6rem; }
+
+  /* ---------- about ---------- */
+  .about{ background: var(--white); }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4vw;
+    align-items: start;
+  }
+  .about-frame{
+    border: 1.5px solid var(--thread-gold);
+    padding: 2.2rem;
+    position: relative;
+  }
+  .about-frame::before, .about-frame::after{
+    content:"";
+    position:absolute;
+    width: 22px; height: 22px;
+    border: 1.5px solid var(--maroon);
+  }
+  .about-frame::before{ top:-8px; left:-8px; border-right:none; border-bottom:none; }
+  .about-frame::after{ bottom:-8px; right:-8px; border-left:none; border-top:none; }
+  .about-frame p{ font-family:'Marcellus', serif; font-style: italic; font-size: 1.25rem; color: var(--indigo-deep); line-height: 1.5; }
+  .about-frame .sign{ margin-top: 1.4rem; font-family:'Mukta',sans-serif; font-style: normal; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--ink-soft); }
+
+  .about-copy p{ margin-bottom: 1.2rem; color: var(--ink-soft); max-width: 52ch; }
+  .about-copy p:first-child{ font-size: 1.05rem; color: var(--ink); }
+
+  .stats{ display:flex; gap: 2.6rem; margin-top: 2rem; flex-wrap: wrap; }
+  .stat b{ display:block; font-family:'Marcellus', serif; font-size: 1.8rem; color: var(--maroon); }
+  .stat span{ font-size: 0.8rem; letter-spacing: 0.04em; color: var(--ink-soft); }
+
+  @media (max-width: 860px){ .about-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- collections ---------- */
+  .collections{ background: var(--cream); }
+  .coll-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.6rem;
+  }
+  .coll-card{
+    background: var(--white);
+    border-radius: 3px;
+    padding: 2rem 1.6rem 1.8rem;
+    box-shadow: 0 10px 26px -18px rgba(36,30,23,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .coll-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow); }
+  .coll-card .icon{ width: 64px; height: 64px; margin-bottom: 1.2rem; }
+  .coll-card .icon svg{ width:100%; height:100%; }
+  .coll-card h3{ font-size: 1.15rem; margin-bottom: 0.5rem; }
+  .coll-card p{ font-size: 0.92rem; color: var(--ink-soft); }
+  .coll-card .tag{
+    display:inline-block; margin-top: 1rem; font-size: 0.72rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--maroon); font-weight: 600;
+  }
+  .coll-card::after{
+    content:"";
+    position:absolute; left:0; bottom:0; width:100%; height:0;
+    background: repeating-linear-gradient(90deg, var(--marigold) 0 6px, transparent 6px 11px);
+    transition: height 0.3s ease;
+  }
+  .coll-card:hover::after{ height: 3px; }
+
+  @media (max-width: 980px){ .coll-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 560px){ .coll-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- process ---------- */
+  .process{ background: var(--indigo-deep); color: var(--cream); }
+  .process .section-head h2, .process .eyebrow{ color: var(--cream); }
+  .process .eyebrow{ color: var(--marigold); }
+  .steps{ display:grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; counter-reset: step; }
+  .step{ position: relative; padding-top: 1.2rem; border-top: 1px solid rgba(247,241,227,0.25); }
+  .step .num{
+    font-family:'Marcellus', serif; font-size: 2.2rem; color: var(--marigold);
+    display:block; margin-bottom: 0.6rem;
+  }
+  .step h3{ color: var(--cream); font-size: 1rem; margin-bottom: 0.4rem; font-family:'Mukta',sans-serif; font-weight:600; letter-spacing: 0.02em; }
+  .step p{ font-size: 0.88rem; color: rgba(247,241,227,0.75); }
+
+  @media (max-width: 980px){ .steps{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 560px){ .steps{ grid-template-columns: 1fr; } }
+
+  /* ---------- testimonials ---------- */
+  .testimonials{ background: var(--cream-dark); }
+  .quote-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 1.6rem; }
+  .quote-card{
+    background: var(--white); padding: 2rem 1.8rem; border-radius: 3px;
+    position: relative;
+  }
+  .quote-card .mark{ font-family:'Marcellus', serif; font-size: 2.6rem; color: var(--marigold); line-height:1; display:block; margin-bottom: 0.6rem; }
+  .quote-card p{ font-style: italic; font-family:'Marcellus', serif; font-size: 1.05rem; color: var(--indigo-deep); margin-bottom: 1.2rem; }
+  .quote-card .who{ font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-soft); }
+
+  @media (max-width: 900px){ .quote-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- visit / contact ---------- */
+  .visit{ background: var(--white); }
+  .visit-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 4vw; }
+  .info-block{ margin-bottom: 1.8rem; }
+  .info-block h3{ font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--maroon); font-family:'Mukta',sans-serif; font-weight: 600; margin-bottom: 0.5rem; }
+  .info-block p{ color: var(--ink-soft); }
+
+  form{ display: grid; gap: 1rem; }
+  .field{ display:flex; flex-direction: column; gap: 0.4rem; }
+  .field label{ font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); }
+  .field input, .field select, .field textarea{
+    border: none;
+    border-bottom: 1.5px solid var(--ink);
+    background: transparent;
+    padding: 10px 2px;
+    font-family: 'Mukta', sans-serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline: none;
+    border-bottom-color: var(--maroon);
+  }
+  form .btn-primary{ border:none; cursor:pointer; width: fit-content; margin-top: 0.6rem; font-family:'Mukta',sans-serif; }
+
+  @media (max-width: 860px){ .visit-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- footer ---------- */
+  footer{
+    background: var(--indigo-deep);
+    color: rgba(247,241,227,0.7);
+    padding: 3rem 6vw 2rem calc(6vw + 30px);
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    font-size: 0.85rem;
+  }
+  footer .wordmark{ color: var(--cream); }
+  footer .wordmark span{ color: var(--marigold); }
+  .social{ display:flex; gap: 1.2rem; }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .reveal{ opacity: 1; transform: none; transition: none; }
+    #thread-needle{ transition: none; }
+    .coll-card, .btn-primary{ transition: none; }
+  }
+
+  :focus-visible{ outline: 2px solid var(--maroon); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<div id="thread-rail" aria-hidden="true">
+  <svg viewBox="0 0 44 1000" preserveAspectRatio="none">
+    <path id="thread-path" d="M22,0 C40,60 4,120 22,180 C40,240 4,300 22,360 C40,420 4,480 22,540 C40,600 4,660 22,720 C40,780 4,840 22,900 C34,940 14,970 22,1000" />
+    <g id="thread-needle" transform="translate(22,0)">
+      <path class="body" d="M-3,-16 L3,-16 L3,10 C3,15 -3,15 -3,10 Z" />
+      <ellipse class="eye" cx="0" cy="-11" rx="1.4" ry="3" />
+    </g>
+  </svg>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="wordmark">Sui Dhaga <span>Boutique</span></div>
+    <nav class="nav-links">
+      <a href="#about">Our Craft</a>
+      <a href="#collections">Collections</a>
+      <a href="#process">Custom Order</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a href="#visit" class="nav-cta">Book a Fitting</a>
+  </div>
+  <div class="stitch-row"></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Handloom &amp; Hand Work, Since the First Stitch</p>
+      <h1>Every <em>thread</em> tells a story</h1>
+      <p class="lede">Sui Dhaga is a small boutique built around the needle and the thread — sarees, lehengas and suits hand-embroidered and tailored to fit, one customer at a time.</p>
+      <div class="hero-ctas">
+        <a href="#collections" class="btn btn-primary">Explore Collections</a>
+        <a href="#process" class="btn btn-ghost">How Custom Orders Work</a>
+      </div>
+    </div>
+    <div class="hero-motif">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="500" fill="#202a44"/>
+        <g fill="none" stroke="#c9a227" stroke-width="1.4" opacity="0.85">
+          <path d="M60,60 Q200,10 340,60" stroke-dasharray="6 8"/>
+          <path d="M60,440 Q200,490 340,440" stroke-dasharray="6 8"/>
+          <circle cx="200" cy="250" r="120" stroke-dasharray="4 7"/>
+          <circle cx="200" cy="250" r="86" stroke-dasharray="4 7"/>
+        </g>
+        <g fill="#e2a13d">
+          <circle cx="200" cy="130" r="4"/>
+          <circle cx="270" cy="180" r="4"/>
+          <circle cx="290" cy="250" r="4"/>
+          <circle cx="270" cy="320" r="4"/>
+          <circle cx="200" cy="370" r="4"/>
+          <circle cx="130" cy="320" r="4"/>
+          <circle cx="110" cy="250" r="4"/>
+          <circle cx="130" cy="180" r="4"/>
+        </g>
+        <path d="M200,130 L270,180 L290,250 L270,320 L200,370 L130,320 L110,250 L130,180 Z" fill="none" stroke="#8c1d40" stroke-width="1.6"/>
+        <text x="200" y="256" text-anchor="middle" font-family="Marcellus, serif" font-size="20" fill="#f7f1e3">सुई धागा</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="about" class="about reveal">
+    <div class="wrap-none about-grid">
+      <div class="about-frame">
+        <p>"We don't just stitch clothes. We stitch the occasion into the fabric — the wedding, the festival, the ordinary Tuesday worth dressing up for."</p>
+        <div class="sign">— Sui Dhaga Boutique</div>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">Our Craft</p>
+        <p>Sui Dhaga is a boutique in Raj Nagar Part 2, Palam, Delhi, built around the needle and the thread. Bring your fabric or choose from ours, show us a reference photo, and we will cut, stitch and fit it for you.</p>
+        <p>Every outfit is tailored to your measurements, not a size chart, with a fitting before it is finished.</p>
+        <div class="stats">
+          <div class="stat"><b>RzA-19</b><span>Gali No. 10, Raj Nagar</span></div>
+          <div class="stat"><b>Palam</b><span>New Delhi 110077</span></div>
+          <div class="stat"><b>100%</b><span>Made to Measure</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stitch-row dense"></div>
+
+  <section id="collections" class="collections reveal">
+    <div class="section-head">
+      <p class="eyebrow">Collections</p>
+      <h2>From the everyday drape to the wedding trousseau</h2>
+    </div>
+    <div class="coll-grid">
+      <div class="coll-card">
+        <div class="icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#8c1d40" stroke-width="1.6"><path d="M14 10 Q10 40 20 56 M14 10 Q28 8 40 12 M40 12 Q54 22 50 40 Q40 44 34 56 M20 20 Q34 24 40 12"/></svg>
+        </div>
+        <h3>Bridal Lehengas</h3>
+        <p>Heavy embroidery and fine finishing, built for the big day and the sangeet before it.</p>
+        <span class="tag">Made to Order</span>
+      </div>
+      <div class="coll-card">
+        <div class="icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#8c1d40" stroke-width="1.6"><path d="M12 14 L52 14 M16 14 Q10 40 18 54 M48 14 Q54 40 46 54 M18 54 Q32 60 46 54 M20 20 L44 20"/></svg>
+        </div>
+        <h3>Festive Sarees</h3>
+        <p>Sarees for festivals and weddings, with a stitched blouse and fall if you want them.</p>
+        <span class="tag">Ask in Store</span>
+      </div>
+      <div class="coll-card">
+        <div class="icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#8c1d40" stroke-width="1.6"><path d="M24 10 L18 18 L14 54 L50 54 L46 18 L40 10 M24 10 Q32 16 40 10 M18 18 L46 18"/></svg>
+        </div>
+        <h3>Everyday Suits</h3>
+        <p>Kurta sets for daily wear, comfortable and neatly finished.</p>
+        <span class="tag">Ask in Store</span>
+      </div>
+      <div class="coll-card">
+        <div class="icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#8c1d40" stroke-width="1.6"><path d="M20 12 L44 12 L46 30 Q32 36 18 30 Z M24 12 L24 6 L40 6 L40 12"/></svg>
+        </div>
+        <h3>Custom Blouses</h3>
+        <p>Tailored to your exact measurements, in any neckline or sleeve, to pair with a saree you already own.</p>
+        <span class="tag">Fitted to You</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process reveal">
+    <div class="section-head">
+      <p class="eyebrow">Custom Order</p>
+      <h2>How we take an outfit from idea to atelier</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Consultation</h3>
+        <p>We talk through the occasion, silhouette and budget — in person or over a call.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Fabric &amp; Design</h3>
+        <p>You choose the fabric, colour and embroidery from swatches and sketches.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Measurements</h3>
+        <p>Precise measurements taken at the shop.</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h3>Hand Embroidery</h3>
+        <p>Embroidery and stitching of your piece. This is where most of the time goes.</p>
+      </div>
+      <div class="step">
+        <span class="num">05</span>
+        <h3>Fitting &amp; Delivery</h3>
+        <p>A final fitting, small adjustments if needed, then it's ready for pick-up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit reveal">
+    <div class="section-head">
+      <p class="eyebrow">Visit / Enquire</p>
+      <h2>Come see the fabric before it becomes an outfit</h2>
+    </div>
+    <div class="visit-grid">
+      <div>
+        <div class="info-block">
+          <h3>Atelier Address</h3>
+          <p>Shop No. RzA-19, Gali No. 10, Raj Nagar Part-2,<br>Palam, New Delhi, Delhi 110077<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Shop+RzA-19+Gali+No+10+Raj+Nagar+Part-2+Palam+New+Delhi+110077" target="_blank" rel="noopener" style="color:var(--maroon);text-decoration:underline">Get directions</a></p>
+        </div>
+        <div class="info-block">
+          <h3>Hours</h3>
+          <p>Please call to confirm timings</p>
+        </div>
+        <div class="info-block">
+          <h3>Contact</h3>
+          <p><a href="tel:+918700909717" style="color:var(--maroon)">+91 87009 09717</a></p>
+        </div>
+      </div>
+      <form>
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input id="name" type="text" placeholder="Full name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" placeholder="+91 ...">
+        </div>
+        <div class="field">
+          <label for="occasion">Occasion</label>
+          <select id="occasion">
+            <option>Wedding / Bridal</option>
+            <option>Festive Wear</option>
+            <option>Everyday Suit</option>
+            <option>Custom Blouse</option>
+            <option>Something Else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Tell us a little more</label>
+          <textarea id="message" rows="3" placeholder="Fabric, date needed, colours you love..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <div class="wordmark">Sui Dhaga <span>Boutique</span></div>
+    <p style="margin-top:0.6rem;">Shop No. RzA-19, Gali No. 10, Raj Nagar Part-2, Palam, New Delhi 110077</p>
+  </div>
+  <div class="social">
+    <a href="https://wa.me/918700909717" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div>© 2026 Sui Dhaga Boutique. All rights reserved.</div>
+</footer>
+
+<script>
+  // scroll-driven thread + needle
+  var threadPath = document.getElementById('thread-path');
+  var needle = document.getElementById('thread-needle');
+  var pathLength = threadPath.getTotalLength();
+  threadPath.style.strokeDasharray = pathLength;
+
+  function onScroll(){
+    var doc = document.documentElement;
+    var scrollTop = doc.scrollTop || document.body.scrollTop;
+    var scrollHeight = (doc.scrollHeight - doc.clientHeight) || 1;
+    var progress = Math.min(Math.max(scrollTop / scrollHeight, 0), 1);
+
+    var drawn = pathLength * progress;
+    threadPath.style.strokeDashoffset = pathLength - drawn;
+
+    var point = threadPath.getPointAtLength(drawn);
+    var railHeight = document.getElementById('thread-rail').clientHeight;
+    var svgScale = railHeight / 1000;
+    needle.setAttribute('transform', 'translate(' + point.x + ',' + (point.y * svgScale) + ')');
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // reveal on scroll
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  // enquiry form -> WhatsApp
+  var form = document.querySelector('form');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var g=function(id){return document.getElementById(id).value.trim()};
+    var t='Hello Sui Dhaga, I am '+g('name')+(g('phone')?' ('+g('phone')+')':'')+'. I am looking for: '+g('occasion')+(g('message')?'. '+g('message'):'')+'.';
+    window.open('https://wa.me/918700909717?text='+encodeURIComponent(t),'_blank','noopener');
+  });
+</script>
+
+</body>
+</html>
